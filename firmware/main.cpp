@@ -5,7 +5,9 @@
 #include <Update.h>
 #include <esp_system.h>
 
-constexpr char VERSION[] = "0.1.0";
+constexpr char VERSION[] = "0.1.1";
+constexpr uint8_t LED1_PIN = 18;
+constexpr uint8_t LED2_PIN = 19;
 constexpr char USER[] = "admin";
 WebServer server(80);
 Preferences prefs;
@@ -77,6 +79,9 @@ void upload() {
 }
 void setup() {
   Serial.begin(115200);
+  // Reserved active-high LED outputs; keep off until behavior is defined.
+  pinMode(LED1_PIN, OUTPUT); digitalWrite(LED1_PIN, LOW);
+  pinMode(LED2_PIN, OUTPUT); digitalWrite(LED2_PIN, LOW);
   // Hold amplifier shutdown low; external hardware pull-down recommended.
   pinMode(33,OUTPUT); digitalWrite(33,LOW);
   prefs.begin("mp3player",false);
