@@ -1,4 +1,4 @@
-# ESP32 MP3 Player – FW v0.1.0
+# ESP32 MP3 Player – FW v0.1.1
 
 LOLIN32 / ESP32-WROOM, 4 MB Flash. First service-only firmware: Wi-Fi AP + STA, web portal and browser OTA. No MP3 playback, trigger or deep sleep yet. GPIO33 is held low to disable the planned MAX98357A amplifier.
 
@@ -13,3 +13,6 @@ Select the application `firmware.bin` in the portal, not a merged flash image. D
 
 ## Verification
 Source prepared but not compiled or tested on hardware in the authoring environment. Verify USB boot, AP, STA reconnect, authenticated OTA, invalid upload rejection and settings persistence. Deep sleep deliberately disabled for this stage; battery life will not represent the final product.
+
+## LED outputs
+GPIO18 (LED1) and GPIO19 (LED2) are active-high outputs initialized LOW. Connect each GPIO through its own 330–470 ohm resistor to the LED anode; cathode to GND. LED behavior is not yet assigned.
